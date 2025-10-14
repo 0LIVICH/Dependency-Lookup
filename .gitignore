@@ -1,0 +1,27 @@
+# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse/IntelliJ/NetBeans
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+*.ipr
+*.iws
+.nb-configuration/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Java
+*.class
+
+# VSCode
+.vscode/
