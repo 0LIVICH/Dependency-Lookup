@@ -2,9 +2,9 @@ package ru.netology.servlet;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import ru.netology.exception.NotFoundException;
 import ru.netology.model.Post;
-import ru.netology.repository.InMemoryPostRepository;
 import ru.netology.repository.PostRepository;
 
 import javax.servlet.ServletException;
@@ -22,7 +22,21 @@ public class PostsServlet extends HttpServlet {
     private static final String PATH_PREFIX = "/api/posts";
 
     private final Gson gson = new GsonBuilder().create();
-    private final PostRepository repository = new InMemoryPostRepository();
+    private PostRepository repository;
+    private AnnotationConfigApplicationContext applicationContext;
+
+    @Override
+    public void init() {
+        applicationContext = new AnnotationConfigApplicationContext("ru.netology.config");
+        repository = applicationContext.getBean(PostRepository.class);
+    }
+
+    @Override
+    public void destroy() {
+        if (applicationContext != null) {
+            applicationContext.close();
+        }
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
